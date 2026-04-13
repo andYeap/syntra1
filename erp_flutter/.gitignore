@@ -1,0 +1,83 @@
+# ==============================================================================
+#  erp_flutter — .gitignore
+# ==============================================================================
+
+# ── Flutter / Dart / Pub ───────────────────────────────────────────────────────
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# ── Generated files ────────────────────────────────────────────────────────────
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+
+# ── Symbolication / Obfuscation ────────────────────────────────────────────────
+app.*.symbols
+app.*.map.json
+
+# ── IntelliJ / Android Studio ─────────────────────────────────────────────────
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# ── VS Code ────────────────────────────────────────────────────────────────────
+# launch.json dan tasks.json sengaja di-commit (berisi template, bukan secret).
+# Hanya exclude settings pribadi di bawah ini:
+.vscode/settings.json
+.vscode/extensions.json
+
+# ── Android build artifacts ────────────────────────────────────────────────────
+/android/app/debug
+/android/app/profile
+/android/app/release
+**/android/gradle-wrapper.jar
+**/android/.gradle
+**/android/captures/
+**/android/local.properties
+**/android/GeneratedPluginRegistrant.java
+**/android/key.properties
+**/*.keystore
+**/*.jks
+
+# ── iOS / macOS ────────────────────────────────────────────────────────────────
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+**/macos/Flutter/ephemeral/
+
+# ── Windows ────────────────────────────────────────────────────────────────────
+**/windows/flutter/generated_plugin_registrant.cc
+**/windows/flutter/generated_plugin_registrant.h
+**/windows/flutter/generated_plugins.cmake
+
+# ── Web ────────────────────────────────────────────────────────────────────────
+/web/
+
+# ── Miscellaneous ──────────────────────────────────────────────────────────────
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# ── Firebase ───────────────────────────────────────────────────────────────────
+# firebase.json dan google-services.json berisi config publik, boleh di-commit.
+# Hanya abaikan file credentials pribadi:
+google-services.json
+GoogleService-Info.plist

@@ -1,0 +1,78 @@
+{
+  "version": "0.2.0",
+  // ─────────────────────────────────────────────────────────────────────────
+  //  Cara termudah: jalankan .\run.ps1 dari root Syntra/
+  //  Script tersebut membaca erp-backend\.env secara otomatis dan
+  //  mengoper semua dart-define ke Flutter tanpa perlu isi manual.
+  //
+  //  Konfigurasi di bawah berguna jika kamu mau debug langsung dari VS Code.
+  //  Pilih salah satu:
+  //    A) "via run.ps1"     → pakai script launcher (DIREKOMENDASIKAN)
+  //    B) "via env system"  → baca dari environment variable Windows
+  //    C) "manual"          → isi CLIENT_ID / SECRET langsung di sini
+  // ─────────────────────────────────────────────────────────────────────────
+  "configurations": [
+    // ── A) Launcher via run.ps1 (Windows) ───────────────────────────────────
+    // Tekan F5 → VS Code membuka PowerShell dan menjalankan run.ps1.
+    // Backend + Flutter otomatis berjalan dengan credentials dari .env.
+    {
+      "name": "▶  ERP via run.ps1 (Windows)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "preLaunchTask": "run: start via run.ps1",
+    },
+
+    // ── B) Windows — baca dari environment variable sistem ──────────────────
+    // Set env var dulu di PowerShell sebelum buka VS Code:
+    //   $env:GOOGLE_OAUTH_DESKTOP_CLIENT_ID     = "xxxxx.apps.googleusercontent.com"
+    //   $env:GOOGLE_OAUTH_DESKTOP_CLIENT_SECRET = "GOCSPX-xxxxx"
+    // Atau tambahkan ke System Environment Variables (Windows Settings).
+    {
+      "name": "▶  ERP (Windows) — env system",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=GOOGLE_OAUTH_DESKTOP_CLIENT_ID=${env:GOOGLE_OAUTH_DESKTOP_CLIENT_ID}",
+        "--dart-define=GOOGLE_OAUTH_DESKTOP_CLIENT_SECRET=${env:GOOGLE_OAUTH_DESKTOP_CLIENT_SECRET}",
+      ],
+    },
+
+    // ── B) Chrome — baca dari environment variable sistem ───────────────────
+    {
+      "name": "▶  ERP (Chrome) — env system",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "args": ["-d", "chrome"],
+      "toolArgs": [
+        "--dart-define=GOOGLE_OAUTH_DESKTOP_CLIENT_ID=${env:GOOGLE_OAUTH_DESKTOP_CLIENT_ID}",
+        "--dart-define=GOOGLE_OAUTH_DESKTOP_CLIENT_SECRET=${env:GOOGLE_OAUTH_DESKTOP_CLIENT_SECRET}",
+      ],
+    },
+
+    // ── C) Windows — tanpa Google OAuth ─────────────────────────────────────
+    // Gunakan ini jika hanya ingin test login email/password.
+    {
+      "name": "▶  ERP (Windows) — tanpa Google OAuth",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+    },
+
+    // ── C) Windows — isi credentials langsung ───────────────────────────────
+    // JANGAN commit file ini setelah mengisi nilai asli di sini.
+    // Ganti GANTI_DENGAN_* dengan nilai dari Google Cloud Console.
+    {
+      "name": "▶  ERP (Windows) — credentials hardcoded",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": [
+        "--dart-define=GOOGLE_OAUTH_DESKTOP_CLIENT_ID=GANTI_DENGAN_CLIENT_ID",
+        "--dart-define=GOOGLE_OAUTH_DESKTOP_CLIENT_SECRET=GANTI_DENGAN_CLIENT_SECRET",
+      ],
+    },
+  ],
+}

@@ -1,0 +1,60 @@
+# ==============================================================================
+#  erp-backend — .gitignore
+# ==============================================================================
+
+# ── Binaries ───────────────────────────────────────────────────────────────────
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+
+# Output go build (nama binary project ini)
+/erp-toko-backend
+/server
+
+# ── Go workspace ───────────────────────────────────────────────────────────────
+go.work
+go.work.sum
+
+# ── Environment variables — JANGAN PERNAH DI-COMMIT ───────────────────────────
+.env
+.env.local
+.env.production
+.env.staging
+.env.*.local
+
+# ── Temporary / debug ──────────────────────────────────────────────────────────
+tmp/
+*.tmp
+*.out
+cpu.pprof
+mem.pprof
+
+# ── SSL / Certificates ─────────────────────────────────────────────────────────
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ── IDE ────────────────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── OS ─────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Windows reserved device names ─────────────────────────────────────────────
+nul
+nul.*
+con
+prn
+aux
+com[0-9]
+lpt[0-9]
