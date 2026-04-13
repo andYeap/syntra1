@@ -22,7 +22,9 @@ WORKDIR /app
 # Copy binary hasil build
 COPY --from=builder /app/server .
 
-# Port default (bisa di-override lewat ENV APP_PORT)
+# PORT bisa di-override oleh platform (Koyeb, Railway, Render, dll)
+ENV PORT=8080
+
 EXPOSE 8080
 
 CMD ["./server"]

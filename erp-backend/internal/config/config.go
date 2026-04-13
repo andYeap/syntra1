@@ -23,8 +23,15 @@ func Load() AppConfig {
 		allowedOrigins = []string{"*"}
 	}
 
+	// Koyeb dan platform lain inject PORT secara otomatis.
+	// Fallback ke APP_PORT lalu ke 8080 jika keduanya tidak ada.
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = getEnv("APP_PORT", "8080")
+	}
+
 	return AppConfig{
-		Port:            getEnv("APP_PORT", "8080"),
+		Port:            port,
 		MySQLDSN:        getEnv("MYSQL_DSN", "root:@tcp(127.0.0.1:3306)/erp_toko_db?charset=utf8mb4&parseTime=True&loc=Local"),
 		JWTSecret:       getEnv("JWT_SECRET", "dev-secret-ganti-di-production"),
 		GoogleClientIDs: splitAndTrim(getEnv("GOOGLE_CLIENT_IDS", "")),
