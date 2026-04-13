@@ -21,7 +21,7 @@ func main() {
 		log.Fatalf("auto migrate: %v", err)
 	}
 
-	router := routes.Setup(db, cfg.JWTSecret, cfg.GoogleClientIDs)
+	router := routes.Setup(db, cfg.JWTSecret, cfg.GoogleClientIDs, cfg.AllowedOrigins)
 	addr := fmt.Sprintf(":%s", cfg.Port)
 
 	log.Printf("server running on http://localhost%s", addr)

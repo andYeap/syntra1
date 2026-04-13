@@ -1,15 +1,35 @@
 package routes
 
 import (
+	"time"
+
 	"erp-toko-backend/internal/handlers"
 	"erp-toko-backend/internal/middleware"
 
+	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
 )
 
-func Setup(db *gorm.DB, jwtSecret string, googleClientIDs []string) *gin.Engine {
+func Setup(db *gorm.DB, jwtSecret string, googleClientIDs []string, allowedOrigins []string) *gin.Engine {
 	router := gin.Default()
+
+	// CORS — izinkan Flutter web dan semua origin yang dikonfigurasi
+	corsConfig := cors.Config{
+		AllowMethods:     []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Authorization"},
+		ExposeHeaders:    []string{"Content-Length"},
+		AllowCredentials: false,
+		MaxAge:           12 * time.Hour,
+	}
+
+	if len(allowedOrigins) == 1 && allowedOrigins[0] == "*" {
+		corsConfig.AllowAllOrigins = true
+	} else {
+		corsConfig.AllowOrigins = allowedOrigins
+	}
+
+	router.Use(cors.New(corsConfig))
 
 	api := router.Group("/api/v1")
 	{
