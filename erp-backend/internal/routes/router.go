@@ -31,10 +31,19 @@ func Setup(db *gorm.DB, jwtSecret string, googleClientIDs []string, allowedOrigi
 
 	router.Use(cors.New(corsConfig))
 
+	// Keep-alive endpoint — dipanggil oleh cron-job.org tiap 14 menit
+	// agar Render.com free tier tidak sleep.
+	router.GET("/ping", func(c *gin.Context) {
+		c.JSON(200, gin.H{"pong": true})
+	})
+
 	api := router.Group("/api/v1")
 	{
 		api.GET("/health", func(c *gin.Context) {
-			c.JSON(200, gin.H{"status": "ok"})
+			c.JSON(200, gin.H{
+				"status":  "ok",
+				"service": "syntra-erp-backend",
+			})
 		})
 
 		authHandler := handlers.AuthHandler{

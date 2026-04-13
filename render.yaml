@@ -1,0 +1,20 @@
+# render.yaml — Konfigurasi deploy Syntra ERP Backend ke Render.com
+# Dokumentasi: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: syntra-erp-backend
+    runtime: docker
+    dockerfilePath: erp-backend/Dockerfile
+    dockerContext: erp-backend
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: MYSQL_DSN
+        sync: false          # diisi manual di Render dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: GOOGLE_CLIENT_IDS
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"           # ganti dengan URL Vercel setelah deploy
